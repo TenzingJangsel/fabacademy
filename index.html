@@ -179,6 +179,47 @@ footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--li
 <div class="txt"><span class="n">Step 6</span><h2>Demo</h2><p>Here is a demo of the circuit working. You can see the time and the class changing, and me pressing Button 1 to look through the day.</p><p><a href="https://wokwi.com/projects/483753983489858561">Open the simulation on Wokwi</a></p></div></article>
 </section>
 
+<section id="other-ideas" data-t="Other ideas">
+  <h2>My other two ideas</h2>
+  <p>We had to come up with three ideas. The timetable device is the one I took further with a 3D model and a simulation. These are the other two, explained with my sketches.</p>
+
+  <h3>Idea 2: Classroom noise meter</h3>
+  <p>Sometimes classrooms and the library get really loud without anyone noticing, especially during group work. My idea is a small box that goes on the wall above the whiteboard and listens to how loud the room is.</p>
+  <p>It has a row of 12 lights. Green means the noise is fine, yellow means it's getting loud and red means it's too loud. If it stays red for 10 seconds, the screen says "Too loud", so the class can see it without the teacher having to shout. A button switches between modes like normal class, group work and exams, because each one needs a different limit. The screen also shows how loud it is and how long the room has been quiet.</p>
+  <figure class="fig" style="margin:18px 0"><img src="images/ideas/noise-meter-sketch.png" alt="Noise meter sketch: front, side and inside views"><figcaption>Front view (150 x 90 mm), side view on the wall (30 mm deep) and inside view</figcaption></figure>
+  <table>
+    <thead><tr><th>Part</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>ESP32</td><td>reads the sound sensor and controls everything</td></tr>
+      <tr><td>Sound sensor</td><td>listens to the room through the small holes on the front</td></tr>
+      <tr><td>LED strip (12 LEDs)</td><td>green, yellow, red level bar</td></tr>
+      <tr><td>OLED screen</td><td>noise level, "LOUD" warning, quiet time</td></tr>
+      <tr><td>Button</td><td>changes the mode (class, group work, exam)</td></tr>
+      <tr><td>USB power</td><td>plugs into a phone charger</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Idea 3: Motorised camera slider</h3>
+  <p>On the school video team, a lot of our shots look better when the camera moves slowly and smoothly, but doing that by hand always ends up shaky. My idea is a motorised camera slider. The camera sits on a carriage that slides along two steel rods, 600 mm long. A stepper motor at one end pulls the carriage with a belt, so it moves at the same speed the whole time.</p>
+  <p>You turn the knob to set the speed and press START. The carriage slides across slowly, and when it hits the switch at the end it stops and goes back the other way. Pressing START again pauses it. The screen shows if it's running or paused, which direction it's going and the speed. A ball head on the carriage lets me tilt the camera. It runs on a 12V battery so it works anywhere, and it can sit on a table or on two tripods.</p>
+  <figure class="fig" style="margin:18px 0"><img src="images/ideas/slider-sketch-1.png" alt="Camera slider top and side view sketch"><figcaption>Top view (600 x 80 mm) and side view with the camera on</figcaption></figure>
+  <figure class="fig" style="margin:18px 0"><img src="images/ideas/slider-sketch-2.png" alt="Camera slider control box sketch"><figcaption>Control box on the motor end, and what's inside it</figcaption></figure>
+  <table>
+    <thead><tr><th>No.</th><th>Part</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>NEMA 17 stepper motor</td></tr>
+      <tr><td>2</td><td>Pulley at the other end</td></tr>
+      <tr><td>3</td><td>Carriage with a 1/4" screw for the camera</td></tr>
+      <tr><td>4</td><td>End switches at both ends</td></tr>
+      <tr><td>5</td><td>Two 8 mm steel rods</td></tr>
+      <tr><td>6</td><td>GT2 belt</td></tr>
+      <tr><td>7</td><td>Ball head to tilt the camera</td></tr>
+      <tr><td>8</td><td>Rubber feet</td></tr>
+    </tbody>
+  </table>
+  <p>Control box: ESP32, A4988 motor driver, 12V battery pack, 5V step-down for the ESP32, OLED screen, speed knob, START button and power switch.</p>
+</section>
+
 <section id="files" data-t="Design files">
   <h2>Design files</h2>
   <table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><a href="files/timetable-device-case.stl"><code>timetable-device-case.stl</code></a></td><td>3D model of the box and lid, ready to print</td></tr><tr><td><a href="files/timetable-device-case.f3d"><code>timetable-device-case.f3d</code></a></td><td>Fusion file, so the model and parameters can be edited</td></tr><tr><td><a href="files/wokwi-project.zip"><code>wokwi-project.zip</code></a></td><td>Everything for the Wokwi simulation in one zip</td></tr><tr><td><a href="files/sketch.ino"><code>sketch.ino</code></a></td><td>ESP32 code</td></tr><tr><td><a href="files/diagram.json"><code>diagram.json</code></a></td><td>Wokwi wiring</td></tr><tr><td><a href="files/libraries.txt"><code>libraries.txt</code></a></td><td>Libraries for Wokwi</td></tr><tr><td><a href="files/timetable.txt"><code>timetable.txt</code></a></td><td>Sample timetable the device reads</td></tr></tbody></table>
