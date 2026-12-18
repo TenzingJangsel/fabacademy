@@ -24,7 +24,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body id="top">
 
 <style>
 header{background:var(--deep);color:#fff;padding:26px 20px 0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px}
@@ -40,6 +40,7 @@ header p{margin:0 0 34px;max-width:32em;color:#dbe7e3;font-size:18px}
     <div class="who">Tenzing Jangsel Dorjee &nbsp;/&nbsp; FabAcademy registration</div>
     <h1>A timetable device</h1>
     <p>A device students can carry around to check their learning experiences.</p>
+    <div class="hbtns"><a class="hb main" href="https://wokwi.com/projects/483753983489858561">Try the simulation</a><a class="hb" href="files/timetable-device-case.stl">Download the 3D model</a></div>
   </div>
   <div class="shot"><img src="images/hero.jpg" alt="3D model of the timetable device case"></div>
 </div></header>
@@ -57,6 +58,13 @@ header p{margin:0 0 34px;max-width:32em;color:#dbe7e3;font-size:18px}
   <div><b>50 x 50 x 30</b><small>case size in mm</small></div>
   <div><b>2 buttons</b><small>view and refresh</small></div>
 </div></div>
+
+<nav class="over" aria-label="Overview"><div class="in">
+  <a href="#sketch"><img src="images/sketch-final.png" alt=""><span>Sketch</span><small>first idea to final drawing</small></a>
+  <a href="#model"><img src="images/3d/18-final-model.jpg" alt=""><span>3D model</span><small>31 steps in Fusion</small></a>
+  <a href="#simulation"><img src="images/sim/s5-1.jpg" alt=""><span>Simulation</span><small>6 steps in Wokwi + demo</small></a>
+  <a href="#other-ideas"><img src="images/ideas/slider-sketch-1.png" alt=""><span>Other ideas</span><small>noise meter, camera slider</small></a>
+</div></nav>
 
 <style>
 .wrap{max-width:1080px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:48px}
@@ -83,7 +91,7 @@ article video{width:100%;display:block;border:1px solid var(--line);background:#
 article h2{font-size:21px} article h2::after{display:none}
 article p{margin:.3em 0}
 @media(max-width:700px){article{grid-template-columns:1fr;gap:10px}}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0;align-items:start}
 @media(max-width:640px){.two{grid-template-columns:1fr}}
 figcaption{font-size:14px;color:var(--muted);padding:6px 8px;background:var(--bg)}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
@@ -95,6 +103,54 @@ th{font-weight:600;color:var(--muted);font-size:14px;border-bottom:2px solid var
 .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:6px;margin:6px 0 10px}
 .lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;padding:16px;z-index:9;cursor:zoom-out}.lb.on{display:grid}.lb img{max-height:94vh;width:auto;max-width:100%}
 footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+/* revamp */
+header{padding-top:34px}
+header h1{font-size:clamp(38px,6vw,60px);letter-spacing:-.01em}
+header p{margin-bottom:22px}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.hb{display:inline-block;padding:10px 16px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;border:1px solid #ffffff55}
+.hb.main{background:var(--brand);border-color:var(--brand)}
+.hb:hover{border-color:#fff}
+.shot{box-shadow:0 -6px 30px #0004;border-radius:8px 8px 0 0}
+.shot img{border-radius:4px 4px 0 0}
+.over{background:var(--soft);border-bottom:1px solid var(--line)}
+.over .in{max-width:1080px;margin:0 auto;padding:18px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.over a{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+.over a:hover{border-color:var(--brand)}
+.over img{grid-row:1/3;width:64px;height:48px;object-fit:cover;border-radius:5px;background:#fff;border:1px solid var(--line)}
+.over span{font-weight:700;font-size:15px;align-self:end}.over small{color:var(--muted);font-size:13px;align-self:start;line-height:1.3}
+@media(max-width:860px){.over .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.over .in{gap:8px}.over small{display:none}.over a{grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto}.over img{grid-row:auto;width:40px;height:32px}.over span{align-self:center;font-size:14px}}
+.toc{counter-reset:t}
+.toc a{counter-increment:t}
+.toc a::before{content:counter(t) ".";display:inline-block;width:20px;color:var(--muted);font-size:13px}
+.toc a.on::before{color:var(--brand)}
+.chap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.chap a{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px;padding:10px 12px}
+.chap a:hover{background:var(--soft)}
+.chap b{display:block;font-size:15px}.chap span{color:var(--muted);font-size:13px}
+@media(max-width:560px){.chap{grid-template-columns:1fr}}
+h3.ch{display:flex;align-items:center;gap:12px;font-family:'Source Serif 4',Georgia,serif;font-size:23px;margin:34px 0 4px;scroll-margin-top:20px}
+h3.ch::after{content:"";flex:1;height:1px;background:var(--line)}
+article figure,.fig{border-radius:8px;overflow:hidden;box-shadow:0 1px 2px #0000000d,0 4px 14px #0000000a;transition:box-shadow .2s}
+article figure:hover,.fig:hover{box-shadow:0 2px 4px #00000014,0 10px 24px #00000014}
+article video{border-radius:8px}
+.n{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 9px;border-radius:15px;background:var(--brand);color:#fff;font-size:13px;margin-bottom:6px}
+article .txt{padding-top:4px}
+tbody tr:nth-child(even) td{background:var(--soft)}
+td:first-child,th:first-child{padding-left:8px}
+.lb figcaption{color:#ddd;background:none;text-align:center;font-size:15px;padding:10px 0 0;max-width:60em}
+.lb .nav{position:fixed;top:50%;transform:translateY(-50%);background:#ffffff22;color:#fff;border:0;width:44px;height:64px;font-size:26px;cursor:pointer;border-radius:6px}
+.lb .nav:hover{background:#ffffff44}.lb .prev{left:12px}.lb .next{right:12px}
+.lb .cnt{position:fixed;top:14px;right:18px;color:#ccc;font-size:14px}
+.lb-in{display:grid;justify-items:center}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--brand);z-index:8}
+.totop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px #0003}
+.totop.on{opacity:1;pointer-events:auto}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:26px 20px 40px}
+footer b{color:var(--ink)}
+.fl{display:flex;gap:18px;flex-wrap:wrap}
 </style>
 
 <div class="wrap">
@@ -121,7 +177,8 @@ footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--li
 <section id="model" data-t="3D model">
   <h2>3D model</h2>
   <p>I made the case in Fusion. It is two parts, the box and the lid. I used parameters for the main sizes so I can change them later without redoing the sketches.</p>
-  <h3>The box</h3>
+  <div class="chap"><a href="#ch-box"><b>The box</b><span>steps 1 to 10</span></a><a href="#ch-lid"><b>The lid</b><span>steps 11 to 28</span></a><a href="#ch-turn"><b>Turning the lid</b><span>steps 29 to 31</span></a></div>
+  <h3 class="ch" id="ch-box">The box</h3>
   <article id="m1"><figure><img src="images/3d/b01-sketch.png" alt="Making the sketch" loading="lazy"></figure>
 <div class="txt"><span class="n">Step 1</span><h2>Making the sketch</h2><p>First I made a sketch of a square box, 50 x 50 mm.</p></div></article><article id="m2"><figure><img src="images/3d/b02-param-length.png" alt="Making a parameter" loading="lazy"></figure>
 <div class="txt"><span class="n">Step 2</span><h2>Making a parameter</h2><p>I made a parameter called &quot;length&quot; (50 mm). This way if I need to change the size later, I can just change the parameter instead of going back into the sketch and making things complicated.</p></div></article><article id="m3"><div class="figs"><figure><img src="images/3d/b03b-param-height.png" alt="Extruding the box" loading="lazy"></figure><figure><img src="images/3d/b03-extrude.png" alt="Extruding the box" loading="lazy"></figure></div>
@@ -133,7 +190,7 @@ footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--li
 <div class="txt"><span class="n">Step 8</span><h2>Holes for the buttons</h2><p>Here I needed to make two holes near the side for the buttons. I made both holes 7 mm in diameter, again using a parameter called &quot;button_circle_dia&quot;. They are 12 mm apart and 16 mm down from the top.</p></div></article><article id="m9"><figure><img src="images/3d/b09-button-holes.png" alt="Cutting the holes" loading="lazy"></figure>
 <div class="txt"><span class="n">Step 9</span><h2>Cutting the holes</h2><p>After I sketched the holes I extruded them with the distance set to -3 mm. The minus makes the extrusion go the other way, into the wall, so it cuts a hole instead of adding material.</p></div></article><article id="m10"><div class="figs"><figure><img src="images/3d/b10a-usb-sketch.jpg" alt="Hole for the connector" loading="lazy"></figure><figure><img src="images/3d/b10b-usb-sketch-zoom.jpg" alt="Hole for the connector" loading="lazy"></figure><figure><img src="images/3d/b10c-usb-cut.jpg" alt="Hole for the connector" loading="lazy"></figure><figure><img src="images/3d/01-box-with-holes.jpg" alt="Hole for the connector" loading="lazy"></figure></div>
 <div class="txt"><span class="n">Step 10</span><h2>Hole for the connector</h2><p>On the other side I made the hole for the USB cable. I drew a rectangle about 10 x 4 mm with 1 mm rounded corners, 17.5 mm from each side so it&#x27;s in the middle. Then I cut it the same way as the button holes, with -3 mm.</p></div></article>
-  <h3>The lid</h3>
+  <h3 class="ch" id="ch-lid">The lid</h3>
   <article id="m11"><figure><img src="images/3d/02-extrude-first-profile.jpg" alt="Sketching on the top rim" loading="lazy"></figure>
 <div class="txt"><span class="n">Step 11</span><h2>Starting the lid</h2><p>Now for the lid. To make the lid the same shape as the box, I made a sketch on the top edge of the walls. This took a few tries because the edge is only 2 mm wide, and every time I clicked Create Sketch the view turned and I ended up on a side wall instead. In the end it worked. At first only the middle part was selected (the blue part).</p></div></article><article id="m12"><figure><img src="images/3d/03-both-profiles-selected.jpg" alt="Picking the rim and the middle" loading="lazy"></figure>
 <div class="txt"><span class="n">Step 12</span><h2>Selecting the whole top</h2><p>I clicked the rim as well, so now it says 2 selected and the whole top is covered.</p></div></article><article id="m13"><figure><img src="images/3d/04-lid-plate-extruded.jpg" alt="Extruding 2 mm" loading="lazy"></figure>
@@ -152,7 +209,7 @@ footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--li
 <div class="txt"><span class="n">Step 25</span><h2>Hole done</h2><p>Now there is a hole through the lid and you can see inside the box.</p></div></article><article id="m26"><figure><img src="images/3d/17-exploded-view.jpg" alt="Exploded view" loading="lazy"></figure>
 <div class="txt"><span class="n">Step 26</span><h2>Taking it apart</h2><p>To show how it fits together I moved the lid up 20 mm. You can see the lid, the lip under it and the box. After the screenshot I cancelled it so the lid went back.</p></div></article><article id="m27"><figure><img src="images/3d/18-final-model.jpg" alt="Final model" loading="lazy"></figure>
 <div class="txt"><span class="n">Step 27</span><h2>Finished</h2><p>This is the case with the lid on. The screen hole is on top and the USB hole is on the side.</p></div></article><article id="m28"><figure><img src="images/3d/19-saved.jpg" alt="Saved" loading="lazy"></figure>
-<div class="txt"><span class="n">Step 28</span><h2>Saved</h2><p>I saved it as &quot;Timetable Device Case&quot;.</p></div></article><article id="m29"><figure><img src="images/3d/19b-rotate-swung-off.jpg" alt="Turning the lid" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 28</span><h2>Saved</h2><p>I saved it as &quot;Timetable Device Case&quot;.</p></div></article><h3 class="ch" id="ch-turn">Turning the lid</h3><article id="m29"><figure><img src="images/3d/19b-rotate-swung-off.jpg" alt="Turning the lid" loading="lazy"></figure>
 <div class="txt"><span class="n">Step 29</span><h2>Turning the lid</h2><p>The lid was the wrong way round so I had to turn it 90 degrees anticlockwise. I used Move and set the Z Angle to 90. It turned around one corner instead of the middle, so it swung off the box.</p></div></article><article id="m30"><figure><img src="images/3d/20-lid-rotated.jpg" alt="Putting it back" loading="lazy"></figure>
 <div class="txt"><span class="n">Step 30</span><h2>Putting it back</h2><p>I tried a few X and Y numbers to slide it back. In the end it needed -50 mm in X and -50 mm in Y, and then it lined up with the box again.</p></div></article><article id="m31"><figure><img src="images/3d/21-top-view-after-rotate.jpg" alt="Checking from the top" loading="lazy"></figure>
 <div class="txt"><span class="n">Step 31</span><h2>Checking from the top</h2><p>From the top the screen hole is now on the other side compared to before, and no part of the box sticks out past the lid, so it fits. Then I saved it again.</p></div></article>
@@ -273,8 +330,10 @@ footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--li
 
 </main>
 </div>
-<footer>Tenzing Jangsel Dorjee, 2026</footer>
-<div class="lb" id="lb"><img alt=""></div>
+<footer><div><b>Tenzing Jangsel Dorjee</b><br>FabAcademy registration, 2026</div><div class="fl"><a href="https://wokwi.com/projects/483753983489858561">Wokwi simulation</a><a href="https://github.com/TenzingJangsel/fabacademy">GitHub repo</a><a href="#top">Back to top</a></div></footer>
+<div class="prog" id="prog"></div>
+<a class="totop" id="totop" href="#top" aria-label="Back to top">&uarr;</a>
+<div class="lb" id="lb"><div class="lb-in"><img alt=""><figcaption id="lbcap"></figcaption></div><button class="nav prev" aria-label="Previous">&#8249;</button><button class="nav next" aria-label="Next">&#8250;</button><span class="cnt" id="lbcnt"></span></div>
 <script>
 {
 const secs=[...document.querySelectorAll('main>section')];
@@ -285,9 +344,18 @@ const links=[...toc.querySelectorAll('a')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
 secs.forEach(s=>spy.observe(s));
 const lb=document.getElementById('lb');
-document.querySelectorAll('figure img').forEach(i=>i.parentElement.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.classList.add('on')}));
-lb.addEventListener('click',()=>lb.classList.remove('on'));
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+const imgs=[...document.querySelectorAll('main figure img')];
+let cur=0;
+const capOf=i=>{const f=i.closest('figure');const fc=f&&f.querySelector('figcaption');if(fc)return fc.textContent;const a=i.closest('article');const h=a&&a.querySelector('h2');return h?(a.querySelector('.n')?a.querySelector('.n').textContent+': ':'')+h.textContent:(i.alt||'')};
+const show=k=>{cur=(k+imgs.length)%imgs.length;const i=imgs[cur];lb.querySelector('img').src=i.src;document.getElementById('lbcap').textContent=capOf(i);document.getElementById('lbcnt').textContent=(cur+1)+' / '+imgs.length;lb.classList.add('on')};
+imgs.forEach((i,k)=>i.parentElement.addEventListener('click',()=>show(k)));
+lb.addEventListener('click',e=>{if(e.target.closest('.nav'))return;lb.classList.remove('on')});
+lb.querySelector('.prev').addEventListener('click',()=>show(cur-1));
+lb.querySelector('.next').addEventListener('click',()=>show(cur+1));
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+const prog=document.getElementById('prog'),top_=document.getElementById('totop');
+const onScroll=()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);prog.style.width=(p*100)+'%';top_.classList.toggle('on',h.scrollTop>900)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 </script>
 </body>
