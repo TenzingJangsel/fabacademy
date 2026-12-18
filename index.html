@@ -17,6 +17,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .4em}
 h3{font-size:19px;margin:1.6em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .3em}
 a{color:var(--link);text-underline-offset:2px} img{max-width:100%;display:block}
 code{font-size:.88em;background:var(--soft);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
 html{scroll-padding-top:20px;scroll-behavior:smooth}
@@ -198,6 +199,20 @@ footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--li
       <tr><td>USB power</td><td>plugs into a phone charger</td></tr>
     </tbody>
   </table>
+  <h4>How it would work</h4>
+  <ol>
+    <li>The sound sensor listens to the room all the time.</li>
+    <li>The ESP32 averages the loudness over a few seconds, so one door slam or a cough doesn't set it off.</li>
+    <li>The light bar shows the level: green is fine, yellow is getting loud, red is too loud.</li>
+    <li>If it stays red for 10 seconds, the screen shows "Too loud".</li>
+    <li>The button changes the mode, because an exam needs a much lower limit than group work.</li>
+    <li>The screen also counts how long the room has been quiet, so the class can try to beat it.</li>
+  </ol>
+  <h4>How I would make it</h4>
+  <p>The case is 150 x 90 x 30 mm, small enough to 3D print in two parts, a front and a back. The front has a window for the light bar, a cutout for the screen, small holes for the sound sensor and a hole for the button. The back screws onto the wall with two screws, and the USB cable comes out of the bottom.</p>
+  <h4>Why I didn't pick this one</h4>
+  <p>The main part is the sound sensor, and it's hard to show properly in a simulation, because you can't make real noise in Wokwi. I'd have to fake the sound level with a knob, so the timetable device was a better one to simulate fully.</p>
+
 
   <h3>Idea 3: Motorised camera slider</h3>
   <p>On the school video team, a lot of our shots look better when the camera moves slowly and smoothly, but doing that by hand always ends up shaky. My idea is a motorised camera slider. The camera sits on a carriage that slides along two steel rods, 600 mm long. A stepper motor at one end pulls the carriage with a belt, so it moves at the same speed the whole time.</p>
@@ -218,6 +233,20 @@ footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--li
     </tbody>
   </table>
   <p>Control box: ESP32, A4988 motor driver, 12V battery pack, 5V step-down for the ESP32, OLED screen, speed knob, START button and power switch.</p>
+  <h4>How it would work</h4>
+  <ol>
+    <li>Put the camera on the ball head and tilt it to the angle I want.</li>
+    <li>Turn the knob to set the speed. Slow is for smooth video, faster is for quick moves.</li>
+    <li>Press START. The ESP32 sends steps to the A4988 driver, the motor turns and the belt pulls the carriage.</li>
+    <li>When the carriage hits the end switch, it stops and goes back the other way, so it can't crash into the end.</li>
+    <li>Press START again to pause at any point.</li>
+    <li>The screen shows if it's running or paused, the direction and the speed.</li>
+  </ol>
+  <h4>How I would make it</h4>
+  <p>The two end blocks and the carriage would be 3D printed, with linear bearings in the carriage so it slides smoothly on the 8 mm rods. The motor bolts into the left end block, and the pulley sits in the right one. The control box would be 3D printed too, or laser cut from acrylic, and it clips onto the motor end so all the wiring stays short.</p>
+  <h4>Why I didn't pick this one</h4>
+  <p>Most of this project is mechanical: the rods, the bearings, the belt and how smooth it actually slides. A simulation can show the motor turning, but not whether the shot comes out smooth, so I'd really need to build it and test it with a camera. That's something I want to do later at the Fab Lab.</p>
+
 </section>
 
 <section id="files" data-t="Design files">
