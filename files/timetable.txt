@@ -1,0 +1,113 @@
+# week 2026-08-31 to 2026-09-06  (format: DAY start end title, sorted by start time)
+CLASS Grade 10, Group 1
+MON 06:00 06:01 Wakeup
+MON 06:15 06:45 Morning Physical
+MON 06:45 07:15 Washup
+MON 07:25 08:05 Breakfast
+MON 08:10 08:30 Ngondro
+MON 08:40 09:30 Mathematics
+MON 09:37 10:27 English
+MON 10:27 10:52 Tea Break
+MON 10:55 11:45 Economics
+MON 11:52 12:42 History
+MON 12:45 13:45 Lunch
+MON 13:45 14:35 Biology
+MON 14:42 15:32 Library
+MON 15:40 16:30 Free period
+MON 16:30 17:00 Tea Break
+MON 17:00 18:50 Sports Learning Exp.
+MON 19:00 19:50 Dinner
+MON 22:00 22:05 Lights off
+TUE 06:00 06:01 Wakeup
+TUE 06:15 06:45 Morning Physical
+TUE 06:45 07:15 Washup
+TUE 07:25 08:05 Breakfast
+TUE 08:10 08:30 Ngondro
+TUE 08:40 09:30 Mathematics
+TUE 09:37 10:27 Dzongkha
+TUE 10:27 10:52 Tea Break
+TUE 10:55 11:45 Library
+TUE 11:52 12:42 Biology
+TUE 12:45 13:45 Lunch
+TUE 13:45 14:35 English
+TUE 14:42 15:32 Physics
+TUE 15:40 16:30 Geography
+TUE 16:30 17:00 Tea Break
+TUE 17:00 18:50 Sports Learning Exp.
+TUE 19:00 19:50 Dinner
+TUE 20:00 21:00 Self-study
+TUE 22:00 22:05 Lights off
+WED 06:00 06:01 Wakeup
+WED 06:15 06:45 Morning Physical
+WED 06:45 07:15 Washup
+WED 07:25 08:05 Breakfast
+WED 08:10 08:30 Ngondro
+WED 08:40 09:30 English
+WED 09:37 10:27 Mathematics
+WED 10:27 10:52 Tea Break
+WED 10:55 11:45 History
+WED 11:52 12:42 Geography
+WED 12:45 13:45 Lunch
+WED 13:45 14:35 Library
+WED 14:42 15:32 Dzongkha
+WED 15:40 16:30 Chemistry
+WED 16:30 17:00 Tea Break
+WED 17:00 18:50 Mathematics
+WED 19:00 19:50 Dinner
+WED 20:00 21:00 Self-study
+WED 22:00 22:05 Lights off
+THU 06:00 06:01 Wakeup
+THU 06:15 06:45 Morning Physical
+THU 06:45 07:15 Washup
+THU 07:25 08:05 Breakfast
+THU 08:10 08:30 Ngondro
+THU 08:40 09:30 English
+THU 09:37 10:27 Physics
+THU 10:27 10:52 Tea Break
+THU 10:55 11:45 Dzongkha
+THU 11:52 12:42 Economics
+THU 12:45 13:45 Lunch
+THU 13:45 14:35 History
+THU 14:42 15:32 Library
+THU 15:40 16:30 Mathematics
+THU 16:30 17:00 Tea Break
+THU 17:00 18:50 Biology
+THU 19:00 19:50 Dinner
+THU 20:00 21:00 Dzongkha Debate
+THU 22:00 22:05 Lights off
+FRI 06:00 06:01 Wakeup
+FRI 06:15 06:45 Morning Physical
+FRI 06:45 07:15 Washup
+FRI 07:25 08:05 Breakfast
+FRI 08:10 08:30 Ngondro
+FRI 08:40 09:30 Geography
+FRI 09:37 10:27 Physics
+FRI 10:27 10:52 Tea Break
+FRI 10:55 11:45 Chemistry
+FRI 11:52 12:42 Dzongkha
+FRI 12:45 13:45 Lunch
+FRI 13:45 14:35 Mathematics
+FRI 14:42 15:32 English
+FRI 15:40 16:30 Aesthetics Learning
+FRI 16:30 17:00 Tea Break
+FRI 17:00 18:50 Life Science Webcast
+FRI 19:00 19:50 Dinner
+FRI 20:00 21:00 Self-study
+FRI 22:00 22:05 Lights off
+SAT 06:00 06:01 Wakeup
+SAT 06:15 06:45 Morning Physical
+SAT 06:45 07:15 Washup
+SAT 07:25 08:05 Breakfast
+SAT 08:10 08:30 Ngondro
+SAT 08:40 09:30 Sports Meet-Stadium
+SAT 09:37 10:27 Sports Meet-Stadium
+SAT 10:27 10:52 Tea Break
+SAT 10:55 11:45 Sports Meet-Stadium
+SAT 11:52 12:42 Sports Meet-Stadium
+SAT 12:45 13:45 Lunch
+SAT 13:45 14:35 Mentor-mentee Mtg
+SAT 14:42 15:32 Mentor-mentee Mtg
+SAT 16:30 17:00 Tea Break
+SAT 17:00 18:50 Machine Learning
+SAT 19:00 19:50 Dinner
+SAT 22:00 22:05 Lights off

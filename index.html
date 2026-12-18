@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal timetable device</title>
+<meta name="claude:search" content="A student's FabAcademy registration documentation for a personal timetable device: a 50 mm handheld case with an ESP32, OLED screen and two buttons. One long page with the idea, hand sketches, step-by-step Fusion 3D model and Wokwi simulation logs with screenshots and a demo video, design files, references and previous Fab Lab learning. Deep green graph-paper header with orange accents, like an engineering notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --deep:#0f3d36; --brand:#e8590c; --link:light-dark(#b8440a,#ff9a5c);
+  --bg:light-dark(#fff,#101614); --ink:light-dark(#18201e,#e6ece9);
+  --muted:light-dark(#5a6662,#9fb0aa); --line:light-dark(#dde3e0,#2a3633); --soft:light-dark(#f3f6f4,#18211e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .4em}
+h3{font-size:19px;margin:1.6em 0 .5em}
+a{color:var(--link);text-underline-offset:2px} img{max-width:100%;display:block}
+code{font-size:.88em;background:var(--soft);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding:26px 20px 0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px}
+header .in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:end}
+header .who{font-size:15px;color:#cfe0db}
+header h1{font-size:clamp(34px,5vw,50px);margin:16px 0 10px;color:#fff}
+header p{margin:0 0 34px;max-width:32em;color:#dbe7e3;font-size:18px}
+.shot{background:#fff;padding:8px 8px 0;border-radius:6px 6px 0 0;border-top:4px solid var(--brand)}
+@media(max-width:780px){header .in{grid-template-columns:1fr;gap:6px}}
+</style>
+<header><div class="in">
+  <div>
+    <div class="who">Tenzing Jangsel Dorjee &nbsp;/&nbsp; Druk Gyalpo's Institute &nbsp;/&nbsp; FabAcademy registration</div>
+    <h1>Personal timetable device</h1>
+    <p>A small device students carry that shows their own timetable, taken from their Motherboard account.</p>
+  </div>
+  <div class="shot"><img src="images/hero.jpg" alt="3D model of the timetable device case"></div>
+</div></header>
+
+<style>
+.facts{border-bottom:1px solid var(--line)}
+.facts .in{max-width:1080px;margin:0 auto;padding:18px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.facts .in>div{border-left:3px solid var(--brand);padding-left:12px}
+.facts b{display:block;font-size:22px;line-height:1.2} .facts small{color:var(--muted);font-size:14px}
+@media(max-width:640px){.facts .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="facts"><div class="in">
+  <div><b>ESP32</b><small>microcontroller</small></div>
+  <div><b>OLED</b><small>128 x 64 screen</small></div>
+  <div><b>50 x 50 x 30</b><small>case size in mm</small></div>
+  <div><b>2 buttons</b><small>view and refresh</small></div>
+</div></div>
+
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:48px}
+.toc{position:sticky;top:20px;align-self:start;font-size:15px;padding-top:6px}
+.toc b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 0 5px 12px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink)} .toc a.on{color:var(--ink);border-left-color:var(--brand);font-weight:600}
+main>section{padding:8px 0 40px;border-bottom:1px solid var(--line);margin-bottom:36px}
+main>section:last-child{border-bottom:0}
+main h2{font-size:clamp(26px,3.4vw,32px)}
+main h2::after{content:"";display:block;width:40px;height:3px;background:var(--brand);margin-top:10px}
+main p,main li{max-width:42em}
+@media(max-width:780px){.wrap{grid-template-columns:1fr;gap:0}
+ .toc{position:static;display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 0 24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+ .toc b{width:100%;margin:0}.toc a{border:0;padding:4px 0}}
+/* steps */
+article{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+article:last-of-type{border-bottom:0}
+article figure,.fig{margin:0;border:1px solid var(--line);background:var(--soft);cursor:zoom-in}
+article figure img,.fig img{width:100%}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+article video{width:100%;display:block;border:1px solid var(--line);background:#000}
+.n{color:var(--link);font-weight:700;font-size:15px}
+article h2{font-size:21px} article h2::after{display:none}
+article p{margin:.3em 0}
+@media(max-width:700px){article{grid-template-columns:1fr;gap:10px}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+figcaption{font-size:14px;color:var(--muted);padding:6px 8px;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:14px;border-bottom:2px solid var(--ink)}
+.refs{list-style:none;padding:0;margin:0}
+.refs li{padding:9px 0;border-bottom:1px solid var(--line);max-width:none}
+.refs span{display:block;color:var(--muted);font-size:15px}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:6px;margin:6px 0 10px}
+.lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;padding:16px;z-index:9;cursor:zoom-out}.lb.on{display:grid}.lb img{max-height:94vh;width:auto;max-width:100%}
+footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+
+<div class="wrap">
+<nav class="toc" id="toc"><b>Contents</b></nav>
+<main>
+
+<section id="idea" data-t="Idea">
+  <h2>The idea</h2>
+  <p>My idea is to create a small device where the timetable can be shown. Since our Motherboard accounts already give us the timetable for our specific grades, I want to use that to my advantage so that the device only shows the timetable for the specific individual.</p>
+  <p>This small device can be carried by students so that they are aware of their learning experiences.</p>
+  <p>It shows the day and time, the class that is on now, how many minutes are left and what the next class is. One button lets you look through the whole day and the other one downloads the newest timetable.</p>
+</section>
+
+<section id="sketch" data-t="Sketch">
+  <h2>Sketch</h2>
+  <p>I started with a rough sketch to get the idea down, then redrew it properly with the sizes, a top view, a side view, a 3D view and the inside.</p>
+  <div class="two">
+    <figure class="fig"><img src="images/sketch-first.png" alt="First rough sketch"><figcaption>My first rough sketch</figcaption></figure>
+    <figure class="fig"><img src="images/sketch-final.png" alt="Final sketch"><figcaption>Final sketch with sizes</figcaption></figure>
+  </div>
+  <p>The case is 50 x 50 mm and 30 mm tall. The OLED is on top, the two buttons are on one side and the USB hole is on another side.</p>
+</section>
+
+<section id="model" data-t="3D model">
+  <h2>3D model</h2>
+  <p>I made the case in Fusion. It is two parts, the box and the lid. I used parameters for the main sizes so I can change them later without redoing the sketches.</p>
+  <h3>The box</h3>
+  <article id="m1"><figure><img src="images/3d/b01-sketch.png" alt="Making the sketch" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 1</span><h2>Making the sketch</h2><p>First I made a sketch of a square box, 50 x 50 mm.</p></div></article><article id="m2"><figure><img src="images/3d/b02-param-length.png" alt="Making a parameter" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 2</span><h2>Making a parameter</h2><p>I made a parameter called &quot;length&quot; (50 mm). This way if I need to change the size later, I can just change the parameter instead of going back into the sketch and making things complicated.</p></div></article><article id="m3"><div class="figs"><figure><img src="images/3d/b03b-param-height.png" alt="Extruding the box" loading="lazy"></figure><figure><img src="images/3d/b03-extrude.png" alt="Extruding the box" loading="lazy"></figure></div>
+<div class="txt"><span class="n">Step 3</span><h2>Extruding the box</h2><p>Then I extruded the shape. I made another parameter called &quot;height&quot; and set it to 30 mm so I can use it for the extrusion.</p></div></article><article id="m4"><figure><img src="images/3d/b04-extruded.png" alt="Box extruded" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 4</span><h2>Box extruded</h2><p>The height is 30 mm from the height parameter. As you can see the shape got extruded successfully.</p></div></article><article id="m5"><figure><img src="images/3d/b05-fillet-try.png" alt="Trying to round the edges" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 5</span><h2>Trying to round the edges</h2><p>Next I tried to make round edges using fillet, but it only worked on one corner and the other corners kept messing up.</p></div></article><article id="m6"><figure><img src="images/3d/b06-sketch-fillet.png" alt="Fillet in the sketch instead" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 6</span><h2>Fillet in the sketch instead</h2><p>So instead of making things complicated I went back to the sketch and did the fillet there directly, 3 mm on all 4 corners.</p></div></article><article id="m7"><div class="figs"><figure><img src="images/3d/b07a-shell.png" alt="Hollowing it out" loading="lazy"></figure><figure><img src="images/3d/b07b-param-thickness.png" alt="Hollowing it out" loading="lazy"></figure><figure><img src="images/3d/b07c-shell-param.png" alt="Hollowing it out" loading="lazy"></figure><figure><img src="images/3d/b07d-hollow.png" alt="Hollowing it out" loading="lazy"></figure></div>
+<div class="txt"><span class="n">Step 7</span><h2>Hollowing it out</h2><p>Now I had to hollow out the inside, so I used the shell tool on the top face. I also made a parameter called &quot;inside_thickness&quot; (2 mm) for the wall thickness. As you can see the box is hollowed out.</p></div></article><article id="m8"><figure><img src="images/3d/b08-button-sketch.png" alt="Holes for the buttons" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 8</span><h2>Holes for the buttons</h2><p>Here I needed to make two holes near the side for the buttons. I made both holes 7 mm in diameter, again using a parameter called &quot;button_circle_dia&quot;. They are 12 mm apart and 16 mm down from the top.</p></div></article><article id="m9"><figure><img src="images/3d/b09-button-holes.png" alt="Cutting the holes" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 9</span><h2>Cutting the holes</h2><p>After I sketched the holes I extruded them with the distance set to -3 mm. The minus makes the extrusion go the other way, into the wall, so it cuts a hole instead of adding material.</p></div></article><article id="m10"><div class="figs"><figure><img src="images/3d/b10a-usb-sketch.jpg" alt="Hole for the connector" loading="lazy"></figure><figure><img src="images/3d/b10b-usb-sketch-zoom.jpg" alt="Hole for the connector" loading="lazy"></figure><figure><img src="images/3d/b10c-usb-cut.jpg" alt="Hole for the connector" loading="lazy"></figure><figure><img src="images/3d/01-box-with-holes.jpg" alt="Hole for the connector" loading="lazy"></figure></div>
+<div class="txt"><span class="n">Step 10</span><h2>Hole for the connector</h2><p>On the other side I made the hole for the USB cable. I drew a rectangle about 10 x 4 mm with 1 mm rounded corners, 17.5 mm from each side so it&#x27;s in the middle. Then I cut it the same way as the button holes, with -3 mm.</p></div></article>
+  <h3>The lid</h3>
+  <article id="m11"><figure><img src="images/3d/02-extrude-first-profile.jpg" alt="Sketching on the top rim" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 11</span><h2>Starting the lid</h2><p>Now for the lid. To make the lid the same shape as the box, I made a sketch on the top edge of the walls. This took a few tries because the edge is only 2 mm wide, and every time I clicked Create Sketch the view turned and I ended up on a side wall instead. In the end it worked. At first only the middle part was selected (the blue part).</p></div></article><article id="m12"><figure><img src="images/3d/03-both-profiles-selected.jpg" alt="Picking the rim and the middle" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 12</span><h2>Selecting the whole top</h2><p>I clicked the rim as well, so now it says 2 selected and the whole top is covered.</p></div></article><article id="m13"><figure><img src="images/3d/04-lid-plate-extruded.jpg" alt="Extruding 2 mm" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 13</span><h2>Making the lid</h2><p>I typed 2 mm and pressed Enter, and the top got closed.</p></div></article><article id="m14"><figure><img src="images/3d/05-check-only-one-body.jpg" alt="Checking the bodies" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 14</span><h2>Something went wrong</h2><p>When I checked the Bodies folder there was only Body1. Fusion had joined the lid to the box, so the lid would be stuck on and couldn&#x27;t come off.</p></div></article><article id="m15"><figure><img src="images/3d/06-edit-extrude-was-join.jpg" alt="Fixing the operation" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 15</span><h2>Fixing it</h2><p>I double clicked the extrude in the timeline to edit it. The Operation was set to Join, so I changed it to New Body.</p></div></article><article id="m16"><figure><img src="images/3d/07-lid-is-new-body.jpg" alt="Lid is its own part" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 16</span><h2>Now it&#x27;s 2 parts</h2><p>Now there is Body1 (the box) and Body2 (the lid). You can see a line where the lid sits on top.</p></div></article><article id="m17"><figure><img src="images/3d/08-project-lid-outline.jpg" alt="Starting the lip" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 17</span><h2>Starting the lip</h2><p>The lid needs a small lip underneath so it doesn&#x27;t slide off. I hid the box, turned the view so I was looking at the bottom of the lid and made a sketch there. Then I used Project to copy the outline of the lid into the sketch.</p></div></article><article id="m18"><figure><img src="images/3d/09-offset-inward-2.2mm.jpg" alt="Offsetting 2.2 mm inward" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 18</span><h2>Making the lip smaller</h2><p>I used Offset to make a second outline 2.2 mm inside the first one. 2 mm is for the box wall and the extra 0.2 mm is a gap so the lid isn&#x27;t too tight after printing.</p></div></article><article id="m19"><figure><img src="images/3d/10-lip-profile-selected.jpg" alt="Selecting the lip shape" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 19</span><h2>Selecting the lip</h2><p>In Extrude I selected only the inside shape. The area was 2079 mm², which is about 45.6 x 45.6, so the size was right.</p></div></article><article id="m20"><figure><img src="images/3d/11-lip-join-2mm.jpg" alt="Lip settings" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 20</span><h2>Lip settings</h2><p>I set it to 2 mm and Join, because the lip should be part of the lid.</p></div></article><article id="m21"><figure><img src="images/3d/12-lid-with-lip.jpg" alt="Lid with lip" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 21</span><h2>Lid with the lip</h2><p>With the box hidden you can see the lip as a smaller step under the lid. This part goes inside the box.</p></div></article><article id="m22"><figure><img src="images/3d/13-window-rectangle-wrong-way.jpg" alt="Screen window, first try" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 22</span><h2>Screen hole, first try</h2><p>Next was the hole for the screen. I drew a rectangle on the top of the lid but it came out 16 wide and 30 tall instead of 30 wide and 16 tall, because I typed the numbers into the wrong boxes. I undid it.</p></div></article><article id="m23"><figure><img src="images/3d/14-window-rectangle-30x16.jpg" alt="Screen window, correct" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 23</span><h2>Screen hole, second try</h2><p>This time it was 30 x 16 mm, which is about the size of the OLED screen. I put it around 10 mm from the left and 8 mm from the top.</p></div></article><article id="m24"><figure><img src="images/3d/15-window-cut-settings.jpg" alt="Cutting the window" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 24</span><h2>Cutting the hole</h2><p>I used Extrude with Cut and -4.5 mm so it goes through the lid (2 mm) and the lip (2 mm). There is only empty space under it so nothing else got cut.</p></div></article><article id="m25"><figure><img src="images/3d/16-finished-assembly.jpg" alt="Window cut through" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 25</span><h2>Hole done</h2><p>Now there is a hole through the lid and you can see inside the box.</p></div></article><article id="m26"><figure><img src="images/3d/17-exploded-view.jpg" alt="Exploded view" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 26</span><h2>Taking it apart</h2><p>To show how it fits together I moved the lid up 20 mm. You can see the lid, the lip under it and the box. After the screenshot I cancelled it so the lid went back.</p></div></article><article id="m27"><figure><img src="images/3d/18-final-model.jpg" alt="Final model" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 27</span><h2>Finished</h2><p>This is the case with the lid on. The screen hole is on top and the USB hole is on the side.</p></div></article><article id="m28"><figure><img src="images/3d/19-saved.jpg" alt="Saved" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 28</span><h2>Saved</h2><p>I saved it as &quot;Timetable Device Case&quot;.</p></div></article><article id="m29"><figure><img src="images/3d/19b-rotate-swung-off.jpg" alt="Turning the lid" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 29</span><h2>Turning the lid</h2><p>The lid was the wrong way round so I had to turn it 90 degrees anticlockwise. I used Move and set the Z Angle to 90. It turned around one corner instead of the middle, so it swung off the box.</p></div></article><article id="m30"><figure><img src="images/3d/20-lid-rotated.jpg" alt="Putting it back" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 30</span><h2>Putting it back</h2><p>I tried a few X and Y numbers to slide it back. In the end it needed -50 mm in X and -50 mm in Y, and then it lined up with the box again.</p></div></article><article id="m31"><figure><img src="images/3d/21-top-view-after-rotate.jpg" alt="Checking from the top" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 31</span><h2>Checking from the top</h2><p>From the top the screen hole is now on the other side compared to before, and no part of the box sticks out past the lid, so it fits. Then I saved it again.</p></div></article>
+</section>
+
+<section id="simulation" data-t="Simulation">
+  <h2>Simulation</h2>
+  <p>I made the circuit in Wokwi with an ESP32, an OLED and two buttons.</p>
+  <a class="btn" href="https://wokwi.com/projects/483753983489858561">Open the simulation on Wokwi</a>
+  <table>
+    <thead><tr><th>Part</th><th>ESP32 pin</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>OLED SDA / SCL</td><td>21 / 22</td><td>shows the timetable</td></tr>
+      <tr><td>OLED VCC / GND</td><td>3.3V / GND</td><td>power</td></tr>
+      <tr><td>Button 1</td><td>32</td><td>look through the day's classes</td></tr>
+      <tr><td>Button 2</td><td>33</td><td>download the timetable again</td></tr>
+    </tbody>
+  </table>
+  <article id="w1"><figure><img src="images/sim/s1-esp32.png" alt="Starting with the ESP32" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 1</span><h2>Starting with the ESP32</h2><p>First I started with a new ESP32 project in Wokwi, with just the ESP32 on its own.</p></div></article><article id="w2"><figure><img src="images/sim/s2-oled-wired.png" alt="Adding the OLED" loading="lazy"></figure>
+<div class="txt"><span class="n">Step 2</span><h2>Adding the OLED</h2><p>Next I found out how to add an OLED screen and connected it to the ESP32. SDA goes to pin 21, SCL to pin 22, VCC to 3.3V and GND to GND.</p></div></article><article id="w3"><div class="figs"><figure><img src="images/sim/s3a-oled-code.png" alt="Testing the OLED" loading="lazy"></figure><figure><img src="images/sim/s3b-oled-hi.png" alt="Testing the OLED" loading="lazy"></figure></div>
+<div class="txt"><span class="n">Step 3</span><h2>Testing the OLED</h2><p>I tested a short code to see if the OLED was working, and sure enough it showed &quot;Hi&quot;. To use the OLED I also had to add two libraries, Adafruit GFX and Adafruit SSD1306.</p></div></article><article id="w4"><div class="figs"><figure><img src="images/sim/s4a-buttons-wired.png" alt="Adding the two buttons" loading="lazy"></figure><figure><img src="images/sim/s4b-button-test.png" alt="Adding the two buttons" loading="lazy"></figure><figure><img src="images/sim/s4c-button2.png" alt="Adding the two buttons" loading="lazy"></figure><figure><img src="images/sim/s4d-button1.png" alt="Adding the two buttons" loading="lazy"></figure></div>
+<div class="txt"><span class="n">Step 4</span><h2>Adding the two buttons</h2><p>After the OLED I added the two buttons. Button 1 is on pin 32 and Button 2 is on pin 33, and the other side of both goes to GND. I ran a test code that counts how many times each button is pressed, and it works. The screen and the Serial Monitor both show which button was pressed.</p></div></article><article id="w5"><div class="figs"><figure><img src="images/sim/s5-1.jpg" alt="Putting it all together" loading="lazy"></figure><figure><img src="images/sim/s5-2.jpg" alt="Putting it all together" loading="lazy"></figure><figure><img src="images/sim/s5-3.jpg" alt="Putting it all together" loading="lazy"></figure></div>
+<div class="txt"><span class="n">Step 5</span><h2>Putting it all together</h2><p>With everything added, the last thing was to try it all together with the full code. The code gets the time and finds which class is on right now from the timetable. The screen shows the day and time, my grade and group, the current class, how many minutes are left and what the next class is. Button 1 lets me look through all the classes for the day, 5 at a time, and Button 2 downloads the timetable again. The timetable is meant to be downloaded over Wi-Fi every 5 minutes. I haven&#x27;t put the timetable link in yet, so it says SAVED and uses the copy saved inside the code. For testing, the clock is sped up so 1 second is 1 minute. In the pictures you can see a class going on, free time between classes, and the list of classes for the day.</p></div></article><article id="w6"><video src="images/sim/demo.mp4" poster="images/sim/demo-poster.jpg" controls playsinline preload="metadata"></video>
+<div class="txt"><span class="n">Step 6</span><h2>Demo</h2><p>Here is a demo of the circuit working. You can see the time and the class changing, and me pressing Button 1 to look through the day.</p><p><a href="https://wokwi.com/projects/483753983489858561">Open the simulation on Wokwi</a></p></div></article>
+</section>
+
+<section id="files" data-t="Design files">
+  <h2>Design files</h2>
+  <table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><a href="files/timetable-device-case.stl"><code>timetable-device-case.stl</code></a></td><td>3D model of the box and lid, ready to print</td></tr><tr><td><a href="files/wokwi-project.zip"><code>wokwi-project.zip</code></a></td><td>Everything for the Wokwi simulation in one zip</td></tr><tr><td><a href="files/sketch.ino"><code>sketch.ino</code></a></td><td>ESP32 code</td></tr><tr><td><a href="files/diagram.json"><code>diagram.json</code></a></td><td>Wokwi wiring</td></tr><tr><td><a href="files/libraries.txt"><code>libraries.txt</code></a></td><td>Libraries for Wokwi</td></tr><tr><td><a href="files/timetable.txt"><code>timetable.txt</code></a></td><td>Sample timetable the device reads</td></tr></tbody></table>
+</section>
+
+<section id="references" data-t="References">
+  <h2>References</h2>
+  <p>Tutorials and guides that cover the steps in this project, so anyone can recreate it.</p>
+  <h3>3D model (Fusion)</h3><ul class="refs"><li><a href="https://autodesk.com/learn/ondemand/course/fusion360-intro-to-3d-modeling-associate/unit/1ANY2vf7X5Ki2kYAdzc1Go">Autodesk: Create parameter based sketches (video)</a><span>Setting up user parameters like length and height</span></li><li><a href="https://www.autodesk.com/products/fusion-360/blog/mastering-fusion-parameters-a-guide-for-simplified-design-control/">Autodesk blog: Mastering Fusion parameters</a><span>How user parameters and model parameters work</span></li><li><a href="https://www.hubs.com/blog/cad-modeling-1-enclosures">Hubs: CAD modeling for enclosures</a><span>Using Shell to hollow a box, and why to pick New Body instead of Join</span></li><li><a href="https://www.digikey.com/en/maker/tutorials/2022/how-to-design-custom-enclosures-for-electronics-projects-in-fusion360">DigiKey Maker.io: Custom enclosures in Fusion 360</a><span>Cutting holes for buttons and ports through the wall</span></li><li><a href="https://www.acemakerspace.org/?p=1179">ACE Makerspace: Box with a close-fitting lid</a><span>Making a lid with a lip that fits inside the box</span></li></ul><h3>Simulation (Wokwi and ESP32)</h3><ul class="refs"><li><a href="https://docs.wokwi.com">Wokwi documentation</a><span>How Wokwi projects, diagram.json and parts work</span></li><li><a href="https://docs.wokwi.com/parts/board-ssd1306">Wokwi: SSD1306 OLED part</a><span>OLED pins and I2C address</span></li><li><a href="https://docs.wokwi.com/parts/wokwi-pushbutton">Wokwi: Push button part</a><span>Button pins and keyboard shortcuts</span></li><li><a href="https://docs.wokwi.com/guides/libraries">Wokwi: Adding libraries</a><span>How libraries.txt works</span></li><li><a href="https://randomnerdtutorials.com/esp32-ssd1306-oled-display-arduino-ide/">Random Nerd Tutorials: ESP32 OLED display</a><span>Wiring the OLED to the ESP32 and writing text</span></li><li><a href="https://randomnerdtutorials.com/esp32-digital-inputs-outputs-arduino/">Random Nerd Tutorials: ESP32 digital inputs</a><span>Reading a push button with INPUT_PULLUP</span></li><li><a href="https://github.com/adafruit/Adafruit_SSD1306">Adafruit SSD1306 library</a><span>The library used to draw on the OLED</span></li></ul>
+</section>
+
+<section id="learning" data-t="Fab Lab learning">
+  <h2>Previous Fab Lab learning</h2>
+  <h3>Lumini telegraph, TechTrek 2025</h3>
+  <p>I took part in the TechTrek project in 2025, where our team made a telegraph using an ESP32 that sends Morse code messages over Wi-Fi. Our team won first place, and I mostly worked on the website and documentation. Through this I got familiar with how the ESP32 works and how to connect parts to it, like the OLED screen, buzzer and button.</p>
+  <h3>Telegraph version 2, 2026</h3>
+  <p>This year we turned the Morse code telegraph into a proper communication set. We replaced the single Morse button with two rotary encoders, one to move the cursor and one to pick letters, which makes typing much faster. We also added a menu and an inbox, and gave every student a serial number so messages can be sent to someone by name. I learned how rotary encoders work and how to plan a menu on a small screen.</p>
+  <p><a href="https://luminiroyalacademy.github.io/Lumini">Lumini project site</a></p>
+  <h3>RC car</h3>
+  <p>Before that I built an RC car for my brother to play with, using an Arduino Uno. Building it helped me get used to wiring parts together and uploading code to a board.</p>
+</section>
+
+</main>
+</div>
+<footer>Tenzing Jangsel Dorjee, 2026</footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+{
+const secs=[...document.querySelectorAll('main>section')];
+const toc=document.getElementById('toc');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+toc.insertAdjacentHTML('beforeend',secs.map(s=>`<a href="#${s.id}" data-id="${s.id}">${esc(s.dataset.t)}</a>`).join(''));
+const links=[...toc.querySelectorAll('a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>spy.observe(s));
+const lb=document.getElementById('lb');
+document.querySelectorAll('figure img').forEach(i=>i.parentElement.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+}
+</script>
+</body>
+</html>

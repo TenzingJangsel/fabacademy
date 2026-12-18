@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Timetable device",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -105.6,
+      "left": -139.16,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -179.26,
+      "left": 96.23,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 0,
+      "left": 60,
+      "attrs": { "color": "green", "label": "Button 1", "key": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 80,
+      "left": 60,
+      "attrs": { "color": "blue", "label": "Button 2", "key": "2" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "oled:SDA", "esp:21", "blue", [ "v-19.2", "h-201.53" ] ],
+    [ "oled:SCL", "esp:22", "green", [ "v-9.6", "h-76.5", "v124.8" ] ],
+    [ "oled:VCC", "esp:3V3", "red", [ "h-335.85", "v96" ] ],
+    [ "oled:GND", "esp:GND.1", "black", [ "v-28.8", "h-67.2", "h-201.75" ] ],
+    [ "btn1:1.l", "esp:32", "green", [ "h-31.2", "v121.4", "h-192", "v-153.6" ] ],
+    [ "btn1:2.l", "esp:GND.2", "black", [ "h-60", "v-108.8" ] ],
+    [ "btn2:1.l", "esp:33", "orange", [ "v70.2", "h-242.4", "v-172.8" ] ],
+    [ "btn2:2.l", "esp:GND.2", "black", [ "h-79.2", "v-150.4", "h-9.6", "v-38.4" ] ]
+  ],
+  "dependencies": {}
+}
